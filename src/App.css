@@ -1,0 +1,130 @@
+:root {
+  --orbit-speed: 30s;
+  --neon-blue: #00f2ff;
+  --neon-pink: #ff00c8;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Rotating stage */
+
+.main-stage {
+  position: relative;
+  width: 90vmin;
+  height: 90vmin;
+  animation: spin var(--orbit-speed) linear infinite;
+}
+
+.main-stage.paused {
+  animation-play-state: paused;
+}
+
+/* Orbiting images */
+
+.image-card {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 15px var(--neon-blue);
+  animation: counter-spin var(--orbit-speed) linear infinite;
+}
+
+.main-stage.paused .image-wrapper {
+  animation-play-state: paused;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Focused center image */
+
+.focused-image {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--neon-pink);
+  box-shadow: 0 0 60px var(--neon-pink);
+  z-index: 2000;
+  animation: pop 0.4s ease;
+}
+
+.focused-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+/* Animations */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counter-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.title{
+  position:absolute;
+  top:10px;        /* move heading higher */
+  width:100%;
+  text-align:center;
+  font-size:40px;
+  letter-spacing:3px;
+  color:#00f2ff;
+  text-shadow:
+  0 0 10px #00f2ff,
+  0 0 20px #00f2ff,
+  0 0 40px #00f2ff;
+}
